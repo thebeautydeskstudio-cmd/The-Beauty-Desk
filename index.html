@@ -1,59 +1,7 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#34251f">
-  <meta name="description" content="The Beauty Desk — your beauty business, beautifully organised.">
-  <title>The Beauty Desk</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#34251f"><title>The Beauty Desk</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"></head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark">BD</div>
-        <div><div class="brand-name">THE BEAUTY DESK</div><div class="brand-sub">YOUR BUSINESS, BEAUTIFULLY</div></div>
-      </div>
-      <nav id="nav">
-        <button class="nav-item active" data-view="dashboard"><span>◫</span><b data-i18n="dashboard">Dashboard</b></button>
-        <button class="nav-item" data-view="appointments"><span>▦</span><b data-i18n="appointments">Appointments</b></button>
-        <button class="nav-item" data-view="clients"><span>♙</span><b data-i18n="clients">Clients</b></button>
-        <button class="nav-item" data-view="finances"><span>€</span><b data-i18n="finances">Finances</b></button>
-        <button class="nav-item" data-view="stock"><span>◇</span><b data-i18n="stock">Stock</b></button>
-        <button class="nav-item" data-view="booking"><span>↗</span><b data-i18n="booking">Booking page</b></button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="plan-card"><span class="eyebrow" data-i18n="your_workspace">YOUR WORKSPACE</span><strong>The Beauty Desk</strong><small data-i18n="demo_local">Starter workspace · saved on this device</small></div>
-        <button class="text-button" id="languageToggle">PT / EN</button>
-      </div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <div class="mobile-brand"><span class="brand-mark small">BD</span><strong>THE BEAUTY DESK</strong></div>
-        <div class="topbar-spacer"></div>
-        <span class="today" id="todayLabel"></span>
-        <button class="avatar" title="Workspace">B</button>
-      </header>
-      <div class="content" id="content"></div>
-      <footer>THE BEAUTY DESK <span>·</span> <span data-i18n="footer_tag">A more beautiful way to run your business.</span></footer>
-    </main>
-  </div>
-
-  <dialog id="modal">
-    <form method="dialog" class="modal-card" id="modalForm">
-      <div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">THE BEAUTY DESK</span><h2 id="modalTitle"></h2></div><button class="close" value="cancel" aria-label="Close">×</button></div>
-      <div id="modalBody"></div>
-      <div class="modal-actions"><button class="btn secondary" value="cancel" data-i18n="cancel">Cancel</button><button class="btn primary" id="modalSave" value="default" data-i18n="save">Save</button></div>
-    </form>
-  </dialog>
-  <div class="toast" id="toast" role="status"></div>
-  
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<div id="auth" class="auth"><section class="authbox"><div class="mark">BD</div><p class="eyebrow">YOUR BEAUTY BUSINESS, BEAUTIFULLY ORGANISED</p><h1>THE BEAUTY DESK</h1><p class="muted">Appointments, clients and finances in one calm space.</p><form id="authForm"><label>Email<input id="email" type="email" required></label><label>Password<input id="password" type="password" minlength="6" required></label><button class="primary" id="authSubmit">Sign in</button></form><button class="link" id="toggleAuth">Create an account</button></section></div>
+<div id="app" class="shell hidden"><aside><div class="brand"><div class="mark small">BD</div><div><b>THE BEAUTY DESK</b><small>STUDIO MANAGER</small></div></div><nav id="nav"></nav><div class="bottom"><button id="lang">Português</button><button id="logout">Sign out</button></div></aside><main><header><div><p class="eyebrow" id="today"></p><h2 id="heading">Overview</h2></div><span id="user"></span></header><section id="content"></section><footer>THE BEAUTY DESK · A BEAUTIFUL WAY TO WORK</footer></main></div>
+<dialog id="modal"><form id="recordForm"><h3 id="modalTitle"></h3><div id="fields"></div><div class="buttons"><button type="button" class="secondary" id="cancel">Cancel</button><button class="primary">Save</button></div></form></dialog><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script src="app.js"></script><script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));</script></body></html>

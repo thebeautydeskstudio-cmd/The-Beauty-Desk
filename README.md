@@ -1,31 +1,21 @@
-# The Beauty Desk — PWA starter
-
-A mobile-first, installable Progressive Web App starter for individual beauty professionals.
+# The Beauty Desk — starter PWA
 
 ## Included
-- Dashboard, appointments, clients, finances, stock and booking request preview
-- Portuguese / English language toggle
-- Local browser storage (localStorage)
-- PWA manifest and service worker for install/offline shell caching
-- Luxury beige, champagne and dark-brown visual identity
+- Supabase email/password authentication
+- Owner-only database access using Row Level Security
+- Clients, services, appointments, financial entries and stock
+- English / Portuguese interface
+- PWA manifest and basic service worker
 
-## Run locally
-Because service workers require HTTPS or localhost, run a local server from this folder:
+## Setup
+1. Open `database.sql` and run it in Supabase SQL Editor. Back up first. It adds expected columns to your existing tables but cannot resolve incompatible column types automatically.
+2. In `supabase.js`, replace `PASTE_PROJECT_URL` and `PASTE_PUBLISHABLE_KEY` with values from Supabase Project Settings → API.
+3. Never paste your database password, `service_role` key or secret key into browser code.
+4. Commit all files to the root of your GitHub repository.
+5. In GitHub, open Settings → Pages → Deploy from a branch → `main` → `/ (root)` → Save.
+6. Open the published HTTPS address and test sign-up and records before entering real client data.
 
-```bash
-python -m http.server 8000
-```
+## Important
+This is an early foundation, not a finished commercial product. Public self-booking links, reminders, payment processing, subscription billing, exports, backups UI and complete GDPR workflows are not included yet. Add a privacy notice and data retention/deletion process before commercial use. Do not enter sensitive client information.
 
-Then open `http://localhost:8000` in your browser.
-
-## Install on a phone
-Deploy the folder to an HTTPS static host. Open the HTTPS address in Chrome on Android and choose **Install app** / **Add to Home screen**. On iPhone, open in Safari and use **Share → Add to Home Screen**.
-
-## Important limitations
-This is an early MVP starter, not a production booking platform:
-- Data is stored only in the current browser/device and can be lost if browser data is cleared.
-- No login, cloud database, multi-device sync, public booking URL, email/SMS reminders, payments, subscriptions or backups.
-- Booking requests are local demo entries; they are not sent to a professional.
-- No production GDPR/security review has been completed.
-
-Before accepting real customer data, add authentication, a secure database, access controls, backups, privacy/consent flows, deletion/export tools and a reviewed privacy policy.
+If the SQL editor shows an error because your existing tables have different structures, stop and send the exact error. Do not delete the tables.

@@ -1,17 +1,1 @@
-{
-  "name": "The Beauty Desk",
-  "short_name": "Beauty Desk",
-  "description": "Your beauty business, beautifully organised.",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#f7f3ed",
-  "theme_color": "#34251f",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"The Beauty Desk","short_name":"Beauty Desk","start_url":"./","scope":"./","display":"standalone","background_color":"#f7f3ed","theme_color":"#34251f","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
